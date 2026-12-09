@@ -399,4 +399,4 @@ MIT, see [LICENSE](LICENSE).
 
 ## Author
 
-[Jindřich Fáborský](https://www.faborsky.com), marketer and educator from Prague. I teach marketers to build their own tools with AI.
+[Jindřich Fáborský](https://www.faborsky.com), marketer and educator from Brno, Czech Republic. I teach marketers to build their own tools with AI.
