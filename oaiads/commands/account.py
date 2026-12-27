@@ -551,7 +551,7 @@ def _pixel_in_source(html: str) -> bool:
         parser.feed(html)
         parser.close()
     except Exception:
-        return False  # remote markup/URLs must never break the landing check
+        pass  # remote markup/URLs must never break the landing check; keep what was found before
     return parser.found
 
 

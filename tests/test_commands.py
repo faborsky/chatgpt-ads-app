@@ -645,11 +645,25 @@ def test_landing_check_csp_pixel_visibility(monkeypatch, dummy_resp, capsys, pix
         assert all(line.startswith("ℹ") for line in err)
 
 
+def _break_csp_parser(monkeypatch):
+    """Whether `<![foo]>` breaks HTMLParser depends on the Python patch version, so raise explicitly."""
+    from oaiads.commands import account
+    feed = account._CSPMetaParser.feed
+
+    def broken(self, data):
+        feed(self, data)
+        raise NotImplementedError("malformed markup")
+
+    monkeypatch.setattr(account._CSPMetaParser, "feed", broken)
+
+
 @pytest.mark.parametrize("json_output", [False, True])
 @pytest.mark.parametrize("failure", ["malformed", "timeout", "connection"])
 def test_landing_check_incomplete_checks_continue(monkeypatch, dummy_resp, capsys, json_output, failure):
     from oaiads.commands import account
     calls = []
+    if failure == "malformed":
+        _break_csp_parser(monkeypatch)
 
     def fake_get(url, **kwargs):
         calls.append(url)
@@ -684,7 +698,8 @@ def test_landing_check_incomplete_checks_continue(monkeypatch, dummy_resp, capsy
         assert ("meta parsing incomplete" if failure == "malformed" else "oppref probe request failed (probe unavailable)") in captured.err
 
 
-def test_csp_malformed_html_keeps_headers_and_parsed_head_meta():
+def test_csp_malformed_html_keeps_headers_and_parsed_head_meta(monkeypatch):
+    _break_csp_parser(monkeypatch)
     from oaiads.commands.account import csp_pixel_findings
     summary, findings, error = csp_pixel_findings({"Content-Security-Policy": "connect-src 'none'"},
         '<head><meta http-equiv="Content-Security-Policy" content="img-src &apos;none&apos;"><![foo]>')
@@ -706,7 +721,7 @@ def test_csp_malformed_html_keeps_headers_and_parsed_head_meta():
     ('<script src="https://bzrcdn.openai.com.evil.test/sdk/oaiq.min.js"></script>', False),
     ('<script src="https://[bad"></script>', False),
     ('<![foo]>', False),
-    ('<script>oaiq()</script><![foo]>', False),
+    ('<script>oaiq()</script><![foo]>', True),
 ])
 def test_pixel_script_evidence(html, expected):
     from oaiads.commands.account import _pixel_in_source
