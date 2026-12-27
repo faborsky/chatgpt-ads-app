@@ -2,7 +2,9 @@
 
 Všechny podstatné změny v tomto projektu. Formát vychází z [Keep a Changelog](https://keepachangelog.com/), verzování je [SemVer](https://semver.org/) (verze žije v `oaiads/__init__.py`).
 
-## [Unreleased]
+## [1.6.0] — 2026-12-27 — `landing-check` hlídá měření 🎯
+
+Přispěl **@bujnovskyf** (PR #1).
 
 ### Přidáno
 - `landing-check` staticky kontroluje CSP pro Measurement Pixel (hlavičky i `<meta>` v `<head>`, report-only zvlášť): načtení SDK z `bzrcdn.openai.com` (`script-src`), odesílání událostí a konfiguraci (`connect-src`) a obrázkový fallback (`img-src`). Nejisté granty s nonce/hash či omezenou cestou a `strict-dynamic` hlásí jako podmíněné. Když pixel ve skriptech stránky není (třeba kvůli GTM), jsou nálezy jen informativní (ℹ, nově vypisované i v textovém výstupu).

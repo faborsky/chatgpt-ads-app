@@ -1,8 +1,10 @@
 # ChatGPT Ads App — CLI for the OpenAI Advertiser API (ChatGPT Ads)
 
-Python CLI for ads in ChatGPT via the **OpenAI Advertiser API v1** (`https://api.ads.openai.com/v1`, OpenAPI spec 2.3.0). Version 1.5.0, 101 commands covering all 78 operations of the current spec (re-checked 2026-09-24) + the Bulk API (limited preview) + a `raw` escape hatch; 18 commands target endpoints OpenAI removed from the spec (negative keywords, lead forms, Business Agents) and are deprecated (stderr notice, removal in 2.0). User docs in [README.md](README.md) (English) and [README.cs.md](README.cs.md) (Czech).
+Python CLI for ads in ChatGPT via the **OpenAI Advertiser API v1** (`https://api.ads.openai.com/v1`, OpenAPI spec 2.3.0). Version 1.6.0, 101 commands covering all 78 operations of the current spec (re-checked 2026-09-24) + the Bulk API (limited preview) + a `raw` escape hatch; 18 commands target endpoints OpenAI removed from the spec (negative keywords, lead forms, Business Agents) and are deprecated (stderr notice, removal in 2.0). User docs in [README.md](README.md) (English) and [README.cs.md](README.cs.md) (Czech).
 
 ## Current phase (2026-09-24)
+
+**1.6.0** extended `landing-check` (oppref probe before the `#fragment`, probe health, Pixel CSP check).
 
 **1.5.0** caught up with the API changes after 2026-09-02 (spec re-diffed, full docs re-read, reads live-verified): daily account spending limit, granular web platforms + `platform` insights segment, `bid_too_low`, audience operation list/resume/cancel, Maximize Results rules, one budget type, documented UTM precedence (templates combine), `campaign_ended` as an expected state, `origin_country_code`; deprecated the endpoints that left the spec. Details: [docs/api-notes.md → Změny API 2026-09](docs/api-notes.md).
 

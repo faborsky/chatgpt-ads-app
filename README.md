@@ -4,7 +4,7 @@
 
 A CLI for creating and monitoring ads in ChatGPT from the terminal or through an AI agent, without clicking around Ads Manager. For marketers and agencies who advertise on ChatGPT Ads and want to build and evaluate campaigns with Claude Code or their own scripts.
 
-**Version 1.5.0** · Python CLI for ads in ChatGPT via the **OpenAI Advertiser API v1** (OpenAPI spec 2.3.0, as of 2026-09-24): 101 commands, all 78 operations of the current spec + the Bulk API + `plan-apply` + a `raw` escape hatch (+ 18 commands for endpoints OpenAI removed from the spec, kept as deprecated). Built to be orchestrated by an AI agent (Claude Code) and for your own automations: `--json` output, dry-run writes, idempotency, its own rate-limit budget.
+**Version 1.6.0** · Python CLI for ads in ChatGPT via the **OpenAI Advertiser API v1** (OpenAPI spec 2.3.0, as of 2026-09-24): 101 commands, all 78 operations of the current spec + the Bulk API + `plan-apply` + a `raw` escape hatch (+ 18 commands for endpoints OpenAI removed from the spec, kept as deprecated). Built to be orchestrated by an AI agent (Claude Code) and for your own automations: `--json` output, dry-run writes, idempotency, its own rate-limit budget.
 
 Author: [Jindřich Fáborský](https://www.faborsky.com)
 
@@ -17,7 +17,15 @@ Follow new releases via **Watch → Custom → Releases** on GitHub; the changel
 >
 > Want to build tools like this for your own marketing? That's what I teach: **[faborsky.com](https://www.faborsky.com)**.
 
-## 🆕 What's new (1.5.0)
+## 🆕 What's new (1.6.0)
+
+`landing-check` now catches more of the ways attribution gets lost before launch. Contributed by **@bujnovskyf**.
+
+- **URLs with an `#anchor`** no longer report a false "oppref is stripped" error.
+- **Pages that break on `?oppref=…`** (a WAF rule, 404 on unknown parameters) are reported; every ad click carries that parameter.
+- **Content-Security-Policy**: tells you when the CSP would silently block the Measurement Pixel or its events.
+
+## What was new in 1.5.0
 
 The app checked against what OpenAI added to the API after 2026-09-02 (changelog of September 9 and 10, reworked docs, a new spec build under the same number 2.3.0). Details in [CHANGELOG.md](CHANGELOG.md) and [docs/api-notes.md](docs/api-notes.md#změny-api-2026-09-srovnání-2026-09-24).
 

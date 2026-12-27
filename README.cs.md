@@ -4,7 +4,7 @@
 
 CLI, přes které zakládáš a hlídáš reklamy v ChatGPT z terminálu nebo rukama AI agenta, bez klikání v Ads Manageru. Pro markeťáky a agentury, které v ChatGPT Ads inzerují a chtějí kampaně stavět a vyhodnocovat přes Claude Code nebo vlastní skripty.
 
-**Verze 1.5.0** · Python CLI pro reklamy v ChatGPT přes **OpenAI Advertiser API v1** (OpenAPI spec 2.3.0, stav 2026-09-24): 101 příkazů, všech 78 operací ze současné specifikace + Bulk API + `plan-apply` + `raw` escape hatch (+ 18 příkazů pro endpointy, které OpenAI ze specifikace stáhlo, vedené jako deprecated). Stavěné pro orchestraci AI agentem (Claude Code) i pro vlastní automatizace: `--json` výstupy, dry-run zápisy, idempotence, vlastní rate-limit budget.
+**Verze 1.6.0** · Python CLI pro reklamy v ChatGPT přes **OpenAI Advertiser API v1** (OpenAPI spec 2.3.0, stav 2026-09-24): 101 příkazů, všech 78 operací ze současné specifikace + Bulk API + `plan-apply` + `raw` escape hatch (+ 18 příkazů pro endpointy, které OpenAI ze specifikace stáhlo, vedené jako deprecated). Stavěné pro orchestraci AI agentem (Claude Code) i pro vlastní automatizace: `--json` výstupy, dry-run zápisy, idempotence, vlastní rate-limit budget.
 
 Autor: [Jindřich Fáborský](https://www.faborsky.cz) · kurz [AI First](https://aifirst.cz)
 
@@ -17,7 +17,15 @@ Novinky sleduj přes **Watch → Custom → Releases** na GitHubu, changelog je 
 >
 > Nevíš, jak ji rozjet? Nebo chceš AI v marketingu používat systematicky: řídit z jednoho místa všechny kanály, automatizovat rutinu, postavit si vlastní znalostní bázi a vibe codovat si nástroje na míru své firmě? To učím v kurzu **[AI First](https://aifirst.cz)**. Tahle appka je v něm vysvětlená i s tím, jak si postavit vlastní.
 
-## 🆕 Co je nového (1.5.0)
+## 🆕 Co je nového (1.6.0)
+
+`landing-check` zachytí před spuštěním víc způsobů, jak přijít o atribuci. Přispěl **@bujnovskyf**.
+
+- **URL s `#kotvou`** už nehlásí falešnou ztrátu parametru `oppref`.
+- **Stránky, které se s `?oppref=…` rozbijí** (pravidlo WAF, 404 na neznámý parametr), kontrola ohlásí. Ten parametr nese každý klik z reklamy.
+- **Content-Security-Policy**: upozorní, když by CSP potichu blokovala Measurement Pixel nebo odesílání událostí.
+
+## Co bylo nového v 1.5.0
 
 Srovnání appky s tím, co OpenAI do API přidalo po 2026-09-02 (changelog 9. a 10. září, přepracované docs, nová verze spec pod stejným číslem 2.3.0). Detail v [CHANGELOG.md](CHANGELOG.md) a [docs/api-notes.md](docs/api-notes.md#změny-api-2026-09-srovnání-2026-09-24).
 
